@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.boot.board.mapper.BookMapper">
+
+    <!-- =========================
+         📌 ResultMap (Book 매핑)
+    ========================== -->
+    <resultMap id="bookMap" type="com.boot.board.model.Book">
+        <id property="bookId" column="book_id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="writer" column="writer"/>
+        <result property="price" column="price"/>
+        <result property="imageName" column="image_name"/>
+        <result property="imagePath" column="image_path"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <!-- =========================
+         📌 조회 (SELECT)
+    ========================== -->
+
+    <!-- 전체 목록 -->
+    <select id="findAll" resultMap="bookMap">
+        SELECT * FROM BOOK ORDER BY book_id DESC
+    </select>
+
+    <!-- 상세 -->
+    <select id="findById" resultMap="bookMap">
+        SELECT * FROM BOOK WHERE book_id = #{bookId}
+    </select>
+
+    <!-- 제목 검색 -->
+    <select id="findByTitle" resultMap="bookMap">
+        SELECT *
+        FROM BOOK
+        WHERE TITLE LIKE '%' || #{keyword} || '%'
+        ORDER BY book_id DESC
+    </select>
+
+    <!-- 작성자 검색 -->
+    <select id="findByWriter" resultMap="bookMap">
+        SELECT *
+        FROM BOOK
+        WHERE writer = #{writer}
+        ORDER BY book_id DESC
+    </select>
+
+    <!-- =========================
+         📌 등록 (INSERT)
+    ========================== -->
+
+    <insert id="insert" parameterType="com.boot.board.model.Book">
+        INSERT INTO BOOK (
+            book_id,
+            title,
+            content,
+            writer,
+            price,
+            image_name,
+            image_path,
+            created_at
+        ) VALUES (
+            BOOK_SEQ.NEXTVAL,
+            #{title},
+            #{content},
+            #{writer},
+            #{price},
+            #{imageName},
+            #{imagePath},
+            SYSDATE
+        )
+    </insert>
+
+    <!-- =========================
+         📌 수정 (UPDATE)
+    ========================== -->
+
+    <update id="update" parameterType="com.boot.board.model.Book">
+    UPDATE BOOK
+    SET title = #{title},
+        content = #{content},
+        writer = #{writer, jdbcType=VARCHAR},
+        price = #{price},
+        image_name = #{imageName, jdbcType=VARCHAR},
+        image_path = #{imagePath, jdbcType=VARCHAR}
+    WHERE book_id = #{bookId}
+	</update>
+
+    <!-- =========================
+         📌 삭제 (DELETE)
+    ========================== -->
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM BOOK WHERE book_id = #{bookId}
+    </delete>
+
+</mapper>

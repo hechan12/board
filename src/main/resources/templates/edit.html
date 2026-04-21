@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 수정</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- 상단바 -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+
+    <h1>게시글 수정</h1>
+
+    <!-- 게시글 없을 때 -->
+    <div th:if="${board == null}">
+        <p>게시글 정보를 불러올 수 없습니다.</p>
+        <a th:href="@{/board}">목록으로 돌아가기</a>
+    </div>
+
+    <!-- 게시글 있을 때 -->
+    <div th:if="${board != null}">
+
+        <form th:action="@{'/board/' + ${board.board_no} + '/edit'}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- hidden PK -->
+            <input type="hidden" name="board_no" th:value="${board.board_no}">
+
+            <p>
+                제목:
+                <input type="text" name="title" th:value="${board.title}" required>
+            </p>
+
+            <p>
+                내용:
+                <textarea name="content" required
+                          th:text="${board.content}"></textarea>
+            </p>
+
+            <p>
+                첨부파일:
+                <input type="file" name="file">
+            </p>
+
+            <div class="btn-area">
+                <button type="submit">수정</button>
+
+                <button type="button"
+                        th:onclick="|location.href='/board/' + ${board.board_no}|">
+                    취소
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

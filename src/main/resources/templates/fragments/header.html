@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 🔥 header fragment 정의 -->
+<div th:fragment="header">
+    <div class="top-bar">
+
+        <!-- 로고 -->
+        <a th:href="@{/}" class="logo">HI MEDIA</a>
+
+        <!-- 메뉴 -->
+        <div class="menu">
+            <a th:href="@{/board/list}">게시판</a>
+            <a th:href="@{/bookstore}">북스토어</a>
+            <a th:href="@{/mypage}">마이페이지</a>
+        </div>
+
+        <!-- 로그인 영역 -->
+        <div class="auth">
+
+            <!-- 🔥 로그인 상태 -->
+            <span th:if="${session.loginUser != null}">
+                <span style="color:white;"
+                      th:text="${session.loginUser.memname} + '님 환영합니다'"></span>
+                <a th:href="@{/logout}" class="btn" style="margin-left:10px;">로그아웃</a>
+            </span>
+
+            <!-- 🔥 비로그인 상태 -->
+            <span th:if="${session.loginUser == null}">
+                <a th:href="@{/login}" class="btn">로그인</a>
+            </span>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

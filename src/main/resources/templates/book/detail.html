@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>책 상세</title>
+
+    <style>
+        .wrap {
+            width: 600px;
+            margin: 50px auto;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            max-width: 300px;
+            margin: 20px 0;
+        }
+
+        .info {
+            margin: 10px 0;
+        }
+
+        a button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <h2 th:text="${book.title}"></h2>
+
+    <div class="info">작성자: <span th:text="${book.writer}"></span></div>
+    <div class="info">가격: <span th:text="${book.price}"></span></div>
+
+    <div>
+        <img th:if="${book.imageName != null}"
+             th:src="@{'/upload/book/' + ${book.imageName}}">
+    </div>
+
+    <div class="info" th:text="${book.content}"></div>
+
+    <a th:href="@{/bookstore}">목록으로</a>
+
+    <div th:if="${session.loginUser != null}">
+    	<a th:href="@{/bookstore/edit/{id}(id=${book.bookId})}">
+        수정
+    </a>
+</div>
+
+</div>
+
+</body>
+</html>

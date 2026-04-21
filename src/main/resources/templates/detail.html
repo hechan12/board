@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>상세보기</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- 상단바 -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- 제목 -->
+        <div class="card-title" th:text="${board.title}"></div>
+
+        <!-- 작성자 / 날짜 / 조회수 -->
+        <div class="card-meta">
+            <span th:text="${board.writer}"></span> ·
+            <span th:text="${#temporals.format(board.createdAt, 'yyyy-MM-dd')}"></span>
+            · 조회수 <span th:text="${board.viewCount}"></span>
+        </div>
+
+        <!-- 내용 -->
+        <div class="card-content" th:text="${board.content}"></div>
+
+        <!-- 이미지 -->
+        <div class="file-area"
+             th:if="${board.originalName != null and 
+             (#strings.endsWith(board.originalName, '.jpg') 
+             or #strings.endsWith(board.originalName, '.png') 
+             or #strings.endsWith(board.originalName, '.jpeg') 
+             or #strings.endsWith(board.originalName, '.gif'))}">
+
+            <img th:src="@{'/board/' + ${board.board_no} + '/download'}">
+        </div>
+
+        <!-- 파일 -->
+        <div class="file-area" th:if="${board.originalName != null}">
+            <a th:href="@{'/board/' + ${board.board_no} + '/download'}" target="_blank">
+                📎 <span th:text="${board.originalName}"></span>
+            </a>
+        </div>
+
+        <div th:if="${board.originalName == null}" class="no-file">
+            첨부파일 없음
+        </div>
+
+    </div>
+
+    <!-- 버튼 -->
+    <div class="btn-area">
+
+        <!-- 🔥 loginUser 기준 (session.loginUser 아님) -->
+        <a th:if="${loginUser != null and loginUser.memname == board.writer}"
+           th:href="@{'/board/' + ${board.board_no} + '/edit'}">
+            수정
+        </a>
+
+        <form th:if="${loginUser != null and loginUser.memname == board.writer}"
+              th:action="@{'/board/' + ${board.board_no} + '/delete'}"
+              method="post"
+              onsubmit="return confirm('진짜 삭제하시겠습니까?');">
+
+            <button type="submit">삭제</button>
+        </form>
+
+        <a th:href="@{/board/list}">목록</a>
+
+    </div>
+
+    <!-- 댓글 -->
+    <div class="comment-section">
+
+        <h3>댓글</h3>
+
+        <div th:if="${#lists.isEmpty(comments)}">
+            댓글이 없습니다.
+        </div>
+
+        <div th:each="c : ${comments}" class="comment">
+
+            <div>
+                <span th:text="${c.writer}"></span>
+                <span th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+            </div>
+
+            <div th:text="${c.content}"></div>
+
+            <!-- 삭제 -->
+            <form th:if="${session.loginUser != null and c.writer == session.loginUser.memname}"
+                  th:action="@{|/board/${board.board_no}/comment/${c.comment_id}/delete|}"
+                  method="post">
+                <button>삭제</button>
+            </form>
+
+            <!-- 수정 -->
+            <button type="button"
+                    th:if="${session.loginUser != null and c.writer == session.loginUser.memname}"
+                    onclick="this.closest('.comment').querySelector('.edit-box').style.display='block'">
+                수정
+            </button>
+
+            <div class="edit-box" style="display:none;">
+                <form th:action="@{|/board/${board.board_no}/comment/${c.comment_id}/update|}"
+                      method="post">
+                    <input name="content" th:value="${c.content}">
+                    <button>저장</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- 댓글 입력 -->
+        <div th:if="${session.loginUser != null}">
+            <form th:action="@{|/board/${board.board_no}/comment|}" method="post">
+                <textarea name="content"></textarea>
+                <button>등록</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

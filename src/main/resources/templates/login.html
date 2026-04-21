@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 360px;  /* container 최대 폭 설정 */
+            width: 90%;        /* 화면 작을 때도 비율 유지 */
+            margin: 100px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            box-sizing: border-box; /* padding 포함 폭 계산 */
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;  /* 폭이 container 넘치지 않게 */
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .btn-cancel {
+            background-color: #f44336;
+            margin-top: 5px;
+        }
+
+        .btn-cancel:hover {
+            background-color: #da190b;
+        }
+
+        p {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>로그인</h2>
+
+    <form action="/login" method="post">
+        <input type="text" name="memid" placeholder="아이디" required><br>
+        <input type="password" name="mempwd" placeholder="비밀번호" required><br>
+        <button type="submit">로그인</button>
+        <button type="button" class="btn-cancel" onclick="history.back()">취소</button>
+    </form>
+
+    <p th:if="${msg}" th:text="${msg}"></p>
+</div>
+</body>
+</html>

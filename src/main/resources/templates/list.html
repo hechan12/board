@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 목록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- 상단바 -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+
+    <h1>게시글 목록</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>조회수</th>
+            <th>첨부</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="b : ${boardList}">
+            <td th:text="${b.board_no}"></td>
+
+            <td>
+                <a th:href="@{'/board/detail/' + ${b.board_no}}"
+                   th:text="${b.title}"></a>
+            </td>
+
+            <td th:text="${b.writer}"></td>
+            <td th:text="${b.viewCount}"></td>
+            <td th:text="${b.originalName != null ? b.originalName : '없음'}"></td>
+        </tr>
+        </tbody>
+
+    </table>
+
+    <div class="btn-area">
+        <a th:href="@{/board/new}" class="write-btn">글쓰기</a>
+    </div>
+
+</div>
+
+</body>
+</html>

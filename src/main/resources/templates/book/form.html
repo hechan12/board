@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>책 등록</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #3a57d6;
+        }
+
+        .file-box {
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📚 책 등록</h2>
+
+    <form action="/bookstore" method="post" enctype="multipart/form-data">
+
+        <input type="text" name="title" placeholder="제목" required>
+
+        <textarea name="content" placeholder="내용"></textarea>
+
+        <input type="text" name="writer" placeholder="작성자">
+
+        <input type="number" name="price" placeholder="가격">
+
+        <div class="file-box">
+            <input type="file" name="file">
+        </div>
+
+        <button type="submit">등록</button>
+    </form>
+</div>
+
+</body>
+</html>

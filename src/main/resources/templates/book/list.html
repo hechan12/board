@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>북스토어</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+
+    <!-- 📌 상단 -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h1>📚 북스토어</h1>
+
+        <a th:href="@{/bookstore/insert}" class="write-btn">
+    		+ 책 등록
+		</a>
+    </div>
+
+    <!-- 📌 검색 -->
+    <form method="get" action="/bookstore" style="margin-bottom:20px;">
+        <input type="text"
+               name="keyword"
+               th:value="${keyword}"
+               placeholder="책 제목 검색"
+               style="padding:8px; width:300px;">
+
+        <button type="submit">검색</button>
+    </form>
+
+    <!-- 📌 리스트 -->
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:20px;">
+
+        <div th:each="b : ${list}"
+             style="border:1px solid #ddd; padding:10px; border-radius:10px;">
+
+            <div style="height:180px; background:#f5f5f5; display:flex; align-items:center; justify-content:center;">
+
+                <span th:if="${b.imageName == null}">📘 No Image</span>
+
+                <img th:if="${b.imageName != null}"
+                     th:src="@{'/upload/book/' + ${b.imageName}}"
+                     style="max-height:180px; max-width:100%;">
+            </div>
+
+            <h3 th:text="${b.title}" style="margin:10px 0 5px;"></h3>
+
+            <p style="color:gray;" th:text="${b.writer}"></p>
+
+            <!-- 🔥 여기 수정 핵심 -->
+            <a th:href="@{/bookstore/detail/{id}(id=${b.bookId})}"
+               style="display:block; margin-top:10px; text-align:center; background:#333; color:#fff; padding:8px; border-radius:5px;">
+                상세보기
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- 📌 페이징 -->
+    <div style="margin-top:30px; text-align:center;">
+
+        <a th:if="${page > 0}"
+           th:href="@{/bookstore(page=${page-1}, size=${size}, keyword=${keyword})}">
+            ◀ 이전
+        </a>
+
+        <span style="margin:0 10px;">
+            [[${page + 1}]]
+        </span>
+
+        <a th:if="${list.size() == size}"
+           th:href="@{/bookstore(page=${page+1}, size=${size}, keyword=${keyword})}">
+            다음 ▶
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
